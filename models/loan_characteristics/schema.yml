@@ -1,0 +1,15 @@
+---
+version: 2
+models:
+- name: "loan_characteristics__cp_condition_profile"
+  tags:
+  - "prophecy_temp"
+- name: "loan_characteristics__en_enriched"
+  tags:
+  - "prophecy_temp"
+- name: "loan_characteristics__rp_rate_profile"
+  tags:
+  - "prophecy_temp"
+- name: "loan_characteristics__tp_term_profile"
+  tags:
+  - "prophecy_temp"

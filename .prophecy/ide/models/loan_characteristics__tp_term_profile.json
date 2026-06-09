@@ -1,0 +1,314 @@
+{
+  "id" : "loan_characteristics__tp_term_profile",
+  "metainfo" : {
+    "label" : "loan_characteristics__tp_term_profile",
+    "autoLayout" : true,
+    "staleState" : "none",
+    "sourceSuggestions" : {
+      "sources" : [ ]
+    },
+    "graphConfig" : {
+      "entityConfig" : {
+        "materialized" : "ephemeral",
+        "database" : "\"dev\"",
+        "schema" : "\"schema\"",
+        "type" : "ModelConfig"
+      }
+    },
+    "version" : 3
+  },
+  "processes" : {
+    "tp_totals##DNOqQPvR" : {
+      "id" : "tp_totals##DNOqQPvR",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "tp_totals",
+        "x" : 620,
+        "y" : 440,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "SUM(total_balance)"
+          },
+          "alias" : "grand_total_balance",
+          "_row_id" : "1041852271"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "TFWTGBR8",
+          "slug" : "tp_term_agg"
+        } ],
+        "outputs" : [ {
+          "id" : "vWo80K7Y",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "tp_term_profile##InXGSocp" : {
+      "id" : "tp_term_profile##InXGSocp",
+      "component" : "Join",
+      "metadata" : {
+        "label" : "tp_term_profile",
+        "x" : 820,
+        "y" : 420,
+        "phase" : 0
+      },
+      "properties" : {
+        "conditions" : [ {
+          "alias" : "t",
+          "joinType" : "CROSS"
+        } ],
+        "allowSelection" : false,
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "a.term_bucket"
+          },
+          "_row_id" : "182471298"
+        }, {
+          "expression" : {
+            "expression" : "a.loan_count"
+          },
+          "_row_id" : "1469098143"
+        }, {
+          "expression" : {
+            "expression" : "a.total_balance"
+          },
+          "_row_id" : "300558009"
+        }, {
+          "expression" : {
+            "expression" : "a.avg_balance"
+          },
+          "_row_id" : "748420107"
+        }, {
+          "expression" : {
+            "expression" : "a.avg_rate_pct"
+          },
+          "_row_id" : "1865675755"
+        }, {
+          "expression" : {
+            "expression" : "a.avg_fico"
+          },
+          "_row_id" : "1335164264"
+        }, {
+          "expression" : {
+            "expression" : "a.avg_ltv_pct"
+          },
+          "_row_id" : "191930486"
+        }, {
+          "expression" : {
+            "expression" : "a.delinquency_rate_pct"
+          },
+          "_row_id" : "439002315"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(a.total_balance * 100.0 / NULLIF(t.grand_total_balance, 0), 2)"
+          },
+          "alias" : "pct_of_total_balance",
+          "_row_id" : "423725407"
+        } ],
+        "activeTab" : "conditions",
+        "columnsSelector" : [ ],
+        "headAlias" : "a"
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "Dv15Q1eq",
+          "slug" : "a"
+        }, {
+          "id" : "xxYaI6Er",
+          "slug" : "t"
+        } ],
+        "outputs" : [ {
+          "id" : "SoMNEh0k",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "tp_term_agg##N1WlAQBP" : {
+      "id" : "tp_term_agg##N1WlAQBP",
+      "component" : "Aggregate",
+      "metadata" : {
+        "label" : "tp_term_agg",
+        "x" : 420,
+        "y" : 420,
+        "phase" : 0
+      },
+      "properties" : {
+        "aggregate" : [ {
+          "expression" : {
+            "expression" : "term_bucket"
+          },
+          "_row_id" : "1870127254"
+        }, {
+          "expression" : {
+            "expression" : "COUNT(*)"
+          },
+          "alias" : "loan_count",
+          "_row_id" : "391681082"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(SUM(current_balance), 2)"
+          },
+          "alias" : "total_balance",
+          "_row_id" : "1273138126"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(AVG(current_balance), 2)"
+          },
+          "alias" : "avg_balance",
+          "_row_id" : "719561001"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(AVG(orig_rate) * 100, 2)"
+          },
+          "alias" : "avg_rate_pct",
+          "_row_id" : "581057261"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(AVG(fico_score), 0)"
+          },
+          "alias" : "avg_fico",
+          "_row_id" : "578584927"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(AVG(ltv_ratio) * 100, 2)"
+          },
+          "alias" : "avg_ltv_pct",
+          "_row_id" : "942424487"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(SUM(CASE\n  WHEN days_dlq > 0\n    THEN 1\n  ELSE 0\nEND) * 100.0 / NULLIF(COUNT(*), 0), 2)"
+          },
+          "alias" : "delinquency_rate_pct",
+          "_row_id" : "1375080910"
+        } ],
+        "allowSelection" : true,
+        "condition" : {
+          "expression" : ""
+        },
+        "activeTab" : "aggregate",
+        "columnsSelector" : [ ],
+        "groupBy" : [ {
+          "expression" : {
+            "expression" : "term_bucket"
+          },
+          "_row_id" : "1957500360"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "BPxL5FfI",
+          "slug" : "tp_source"
+        } ],
+        "outputs" : [ {
+          "id" : "rCWxH62r",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "tp_term_profile_SoMNEh0k" : {
+      "id" : "tp_term_profile_SoMNEh0k",
+      "component" : "TargetModel",
+      "metadata" : {
+        "label" : "tp_term_profile"
+      },
+      "properties" : {
+        "customQueryDisabled" : true,
+        "customQuery" : false,
+        "incrementalEditorDisabled" : true,
+        "query" : "\nSELECT *\n\nFROM tp_term_profile\n\n",
+        "isModel" : true,
+        "incrementalKey" : false,
+        "incremental" : {
+          "expression" : "true"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "input_port_2",
+          "slug" : "input_port_2"
+        } ],
+        "outputs" : [ {
+          "id" : "output_port_2",
+          "slug" : "output_port_2"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "en_enriched_dgDOcWYr" : {
+      "id" : "en_enriched_dgDOcWYr",
+      "component" : "SQLStatement",
+      "metadata" : {
+        "label" : "en_enriched"
+      },
+      "properties" : {
+        "fileTabs" : [ {
+          "path" : "output_port_0",
+          "id" : "output_port_0",
+          "language" : "sql",
+          "content" : "\nSELECT *\n\nFROM {{ ref('loan_characteristics__en_enriched') }}\n\n"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "input_port_0",
+          "slug" : "input_port_0"
+        } ],
+        "outputs" : [ {
+          "id" : "output_port_0",
+          "slug" : "output_port_0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "conn_tp_term_profile##InXGSocp_SoMNEh0k_tp_term_profile_SoMNEh0k",
+    "source" : "tp_term_profile##InXGSocp",
+    "sourcePort" : "SoMNEh0k",
+    "target" : "tp_term_profile_SoMNEh0k",
+    "targetPort" : "input_port_2",
+    "isWireless" : false
+  }, {
+    "id" : "KgTTVdZd",
+    "source" : "tp_term_agg##N1WlAQBP",
+    "sourcePort" : "rCWxH62r",
+    "target" : "tp_term_profile##InXGSocp",
+    "targetPort" : "Dv15Q1eq",
+    "isWireless" : false
+  }, {
+    "id" : "FRZ0Djrl",
+    "source" : "tp_totals##DNOqQPvR",
+    "sourcePort" : "vWo80K7Y",
+    "target" : "tp_term_profile##InXGSocp",
+    "targetPort" : "xxYaI6Er",
+    "isWireless" : false
+  }, {
+    "id" : "bw5pKklY9E_to_QxZ0V4fKoz##sLxuWxsi",
+    "source" : "en_enriched_dgDOcWYr",
+    "sourcePort" : "output_port_0",
+    "target" : "tp_term_agg##N1WlAQBP",
+    "targetPort" : "BPxL5FfI",
+    "isWireless" : false
+  }, {
+    "id" : "X5VXMGCc",
+    "source" : "tp_term_agg##N1WlAQBP",
+    "sourcePort" : "rCWxH62r",
+    "target" : "tp_totals##DNOqQPvR",
+    "targetPort" : "TFWTGBR8",
+    "isWireless" : false
+  } ],
+  "component" : "Model"
+}

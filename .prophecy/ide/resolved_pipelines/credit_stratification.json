@@ -1,0 +1,112 @@
+{
+  "id" : "credit_stratification",
+  "metainfo" : {
+    "label" : "credit_stratification",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "cs_pool_totals##OHdbSjyD" : "models/credit_stratification/credit_stratification__cs_fico_summary.sql",
+      "cs_fico_summary##islWp4up" : "models/credit_stratification/credit_stratification__cs_fico_summary.sql",
+      "cs_valid_loans##SwPGZKZ0" : "models/credit_stratification/credit_stratification__cs_fico_summary.sql",
+      "9zrJKrzZLQ" : "models/credit_stratification/credit_stratification__cs_fico_summary.sql",
+      "cs_fico_agg##Y28jPR1T" : "models/credit_stratification/credit_stratification__cs_fico_summary.sql",
+      "cs_fico_summary_TzyLXLL8" : "models/credit_stratification/credit_stratification__cs_fico_summary.sql"
+    },
+    "isHarmonizedPipeline" : false
+  },
+  "processes" : {
+    "cs_fico_summary##islWp4up" : {
+      "id" : "cs_fico_summary##islWp4up",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "credit_stratification__cs_fico_summary",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "credit_stratification__cs_fico_summary"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "cs_fico_summary_TzyLXLL8" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "cs_fico_summary_TzyLXLL8", "cs_fico_summary##islWp4up", "cs_fico_agg##Y28jPR1T", "cs_pool_totals##OHdbSjyD", "cs_valid_loans##SwPGZKZ0", "9zrJKrzZLQ" ],
+        "type" : "ephemeral",
+        "isTemporaryTable" : true
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "F7rL7Nf4",
+          "slug" : "in_0"
+        } ],
+        "outputs" : [ {
+          "id" : "TzyLXLL8",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "9zrJKrzZLQ" : {
+      "id" : "9zrJKrzZLQ",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "loan_tape_seed",
+        "x" : 20,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "loan_tape",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "szZJHlrBCo",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "nMtvsjQtvH" : {
+      "id" : "nMtvsjQtvH",
+      "component" : "Visualize",
+      "metadata" : {
+        "label" : "fico_band_metrics",
+        "x" : 1020,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : { },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "QHcjRcBBxZ",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ ],
+        "isCustomOutputSchema" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "szZJHlrBCo_to_JzNBSuMaNQ##MIymQAA8",
+    "source" : "9zrJKrzZLQ",
+    "sourcePort" : "szZJHlrBCo",
+    "target" : "cs_fico_summary##islWp4up",
+    "targetPort" : "F7rL7Nf4"
+  }, {
+    "id" : "bvPYDvUJbi_to_QHcjRcBBxZ",
+    "source" : "cs_fico_summary##islWp4up",
+    "sourcePort" : "TzyLXLL8",
+    "target" : "nMtvsjQtvH",
+    "targetPort" : "QHcjRcBBxZ"
+  } ],
+  "component" : "Pipeline"
+}

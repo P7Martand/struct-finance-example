@@ -1,0 +1,9 @@
+projectName: StructuredFinanceExampleTemplateProject 
+templates:
+  - name: Strats Analysis
+    description: This template contains credit strats and loan characteristics analysis for a structured finance use case.
+    iconPath: .prophecy/ide/icons/strats_analysis.svg
+    entity: Pipeline
+    entityName: credit_stratification
+    welcomePrompt: .prophecy/ide/prompts/strats_welcome_prompt.md
+    preview: .prophecy/ide/previews/strats_preview.md

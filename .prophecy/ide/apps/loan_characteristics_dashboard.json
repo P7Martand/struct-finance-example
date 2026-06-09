@@ -1,0 +1,507 @@
+{
+  "id" : "loan_characteristics_dashboard",
+  "metainfo" : {
+    "description" : "Loan characteristics dashboard showing rate, term, and collateral condition profiles with balance distribution and risk metrics.",
+    "pipelineId" : "loan_characteristics",
+    "parameterSet" : "default"
+  },
+  "definition" : {
+    "template" : [ {
+      "key" : "9ce3e6f22c7b455ab64b3",
+      "id" : "Text1",
+      "type" : "Text",
+      "properties" : {
+        "content" : "# Loan Characteristics Dashboard\n\nPortfolio analysis by interest rate bucket, loan term bucket, and collateral condition (New vs Used). Each profile shows loan counts, balance concentration, average credit metrics, and delinquency rates."
+      }
+    }, {
+      "key" : "5a6deb977be44efe95f9d",
+      "id" : "Text2",
+      "type" : "Text",
+      "properties" : {
+        "content" : "## Interest Rate Profile"
+      }
+    }, {
+      "key" : "bde44eebd3354b7fb5ffc",
+      "id" : "bar1",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Loan Count by Rate Bucket",
+        "config" : {
+          "xAxisColumn" : "rate_bucket",
+          "yAxisColumn" : [ {
+            "name" : "loan_count",
+            "agg" : "Sum",
+            "color" : "#4c4ddc"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "VUfskKx2iY"
+      }
+    }, {
+      "key" : "02c9025b7f134744bb970",
+      "id" : "bar2",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Total Balance by Rate Bucket ($)",
+        "config" : {
+          "xAxisColumn" : "rate_bucket",
+          "yAxisColumn" : [ {
+            "name" : "total_balance",
+            "agg" : "Sum",
+            "color" : "#088ab2"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "VUfskKx2iY"
+      }
+    }, {
+      "key" : "e5f68ffdb4cf4480b982c",
+      "id" : "bar3",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Delinquency Rate by Rate Bucket (%)",
+        "config" : {
+          "xAxisColumn" : "rate_bucket",
+          "yAxisColumn" : [ {
+            "name" : "delinquency_rate_pct",
+            "agg" : "Sum",
+            "color" : "#ef4444"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "VUfskKx2iY"
+      }
+    }, {
+      "key" : "9d4d9a701d7342bea446f",
+      "id" : "bar4",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Avg FICO and Avg LTV by Rate Bucket",
+        "config" : {
+          "xAxisColumn" : "rate_bucket",
+          "yAxisColumn" : [ {
+            "name" : "avg_fico",
+            "agg" : "Sum",
+            "color" : "#10b981"
+          }, {
+            "name" : "avg_ltv_pct",
+            "agg" : "Sum",
+            "color" : "#f59e0b"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "VUfskKx2iY"
+      }
+    }, {
+      "key" : "cd19cf3d7d834561a2e31",
+      "id" : "DataPreview1",
+      "type" : "DataPreview",
+      "properties" : {
+        "columns" : [ {
+          "key" : "rate_bucket",
+          "column" : "rate_bucket",
+          "label" : "Rate Bucket",
+          "selected" : true
+        }, {
+          "key" : "loan_count",
+          "column" : "loan_count",
+          "label" : "Loan Count",
+          "selected" : true
+        }, {
+          "key" : "total_balance",
+          "column" : "total_balance",
+          "label" : "Total Balance",
+          "selected" : true
+        }, {
+          "key" : "avg_balance",
+          "column" : "avg_balance",
+          "label" : "Avg Balance",
+          "selected" : true
+        }, {
+          "key" : "avg_fico",
+          "column" : "avg_fico",
+          "label" : "Avg FICO",
+          "selected" : true
+        }, {
+          "key" : "avg_ltv_pct",
+          "column" : "avg_ltv_pct",
+          "label" : "Avg LTV (%)",
+          "selected" : true
+        }, {
+          "key" : "avg_dti_pct",
+          "column" : "avg_dti_pct",
+          "label" : "Avg DTI (%)",
+          "selected" : true
+        }, {
+          "key" : "delinquency_rate_pct",
+          "column" : "delinquency_rate_pct",
+          "label" : "Delinquency (%)",
+          "selected" : true
+        }, {
+          "key" : "pct_of_total_balance",
+          "column" : "pct_of_total_balance",
+          "label" : "% of Balance",
+          "selected" : true
+        } ],
+        "title" : "Rate Profile Detail",
+        "tableId" : "VUfskKx2iY"
+      }
+    }, {
+      "key" : "bd1948e17ef2458f8047a",
+      "id" : "Text3",
+      "type" : "Text",
+      "properties" : {
+        "content" : "## Loan Term Profile"
+      }
+    }, {
+      "key" : "de2d67a7dc004bb787c03",
+      "id" : "bar5",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Loan Count by Term Bucket",
+        "config" : {
+          "xAxisColumn" : "term_bucket",
+          "yAxisColumn" : [ {
+            "name" : "loan_count",
+            "agg" : "Sum",
+            "color" : "#6366f1"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "CXUMZbNi1r"
+      }
+    }, {
+      "key" : "2f0cf936feaa49989b1d6",
+      "id" : "bar6",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Total Balance by Term Bucket ($)",
+        "config" : {
+          "xAxisColumn" : "term_bucket",
+          "yAxisColumn" : [ {
+            "name" : "total_balance",
+            "agg" : "Sum",
+            "color" : "#0891b2"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "CXUMZbNi1r"
+      }
+    }, {
+      "key" : "26cb424f9a694a1aabaa2",
+      "id" : "pie1",
+      "type" : "pie",
+      "properties" : {
+        "title" : "Balance Share by Term Bucket",
+        "config" : {
+          "xAxisColumn" : "term_bucket",
+          "yAxisColumn" : [ {
+            "name" : "pct_of_total_balance",
+            "agg" : "Sum",
+            "color" : "#4c4ddc"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "pieConfig" : {
+            "angle" : "full",
+            "chartStyle" : "donut",
+            "innerRadius" : 0,
+            "outerRadius" : 100,
+            "centerX" : 50,
+            "centerY" : 50
+          }
+        },
+        "type" : "pie",
+        "tableId" : "CXUMZbNi1r"
+      }
+    }, {
+      "key" : "1a0753b6386a452987faa",
+      "id" : "bar7",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Delinquency Rate and Avg Rate by Term (%)",
+        "config" : {
+          "xAxisColumn" : "term_bucket",
+          "yAxisColumn" : [ {
+            "name" : "delinquency_rate_pct",
+            "agg" : "Sum",
+            "color" : "#ef4444"
+          }, {
+            "name" : "avg_rate_pct",
+            "agg" : "Sum",
+            "color" : "#f59e0b"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "CXUMZbNi1r"
+      }
+    }, {
+      "key" : "a5bbcf2d57274478a3bd6",
+      "id" : "DataPreview2",
+      "type" : "DataPreview",
+      "properties" : {
+        "columns" : [ {
+          "key" : "term_bucket",
+          "column" : "term_bucket",
+          "label" : "Term Bucket",
+          "selected" : true
+        }, {
+          "key" : "loan_count",
+          "column" : "loan_count",
+          "label" : "Loan Count",
+          "selected" : true
+        }, {
+          "key" : "total_balance",
+          "column" : "total_balance",
+          "label" : "Total Balance",
+          "selected" : true
+        }, {
+          "key" : "avg_balance",
+          "column" : "avg_balance",
+          "label" : "Avg Balance",
+          "selected" : true
+        }, {
+          "key" : "avg_rate_pct",
+          "column" : "avg_rate_pct",
+          "label" : "Avg Rate (%)",
+          "selected" : true
+        }, {
+          "key" : "avg_fico",
+          "column" : "avg_fico",
+          "label" : "Avg FICO",
+          "selected" : true
+        }, {
+          "key" : "avg_ltv_pct",
+          "column" : "avg_ltv_pct",
+          "label" : "Avg LTV (%)",
+          "selected" : true
+        }, {
+          "key" : "delinquency_rate_pct",
+          "column" : "delinquency_rate_pct",
+          "label" : "Delinquency (%)",
+          "selected" : true
+        }, {
+          "key" : "pct_of_total_balance",
+          "column" : "pct_of_total_balance",
+          "label" : "% of Balance",
+          "selected" : true
+        } ],
+        "title" : "Term Profile Detail",
+        "tableId" : "CXUMZbNi1r"
+      }
+    }, {
+      "key" : "9b80cb59f2b042d999cd5",
+      "id" : "Text4",
+      "type" : "Text",
+      "properties" : {
+        "content" : "## Collateral Condition Profile (New vs Used)"
+      }
+    }, {
+      "key" : "bf745293fb884ca6b28b1",
+      "id" : "bar8",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Loan Count by Condition",
+        "config" : {
+          "xAxisColumn" : "collateral_condition",
+          "yAxisColumn" : [ {
+            "name" : "loan_count",
+            "agg" : "Sum",
+            "color" : "#4c4ddc"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "a7b9466EIj"
+      }
+    }, {
+      "key" : "7a23eb160a4845448959a",
+      "id" : "bar9",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Total Balance by Condition ($)",
+        "config" : {
+          "xAxisColumn" : "collateral_condition",
+          "yAxisColumn" : [ {
+            "name" : "total_balance",
+            "agg" : "Sum",
+            "color" : "#088ab2"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "a7b9466EIj"
+      }
+    }, {
+      "key" : "f55a31772d5a44cf9743c",
+      "id" : "bar10",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Risk Metrics by Condition (%)",
+        "config" : {
+          "xAxisColumn" : "collateral_condition",
+          "yAxisColumn" : [ {
+            "name" : "delinquency_rate_pct",
+            "agg" : "Sum",
+            "color" : "#ef4444"
+          }, {
+            "name" : "avg_ltv_pct",
+            "agg" : "Sum",
+            "color" : "#0891b2"
+          }, {
+            "name" : "avg_dti_pct",
+            "agg" : "Sum",
+            "color" : "#d946ef"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "a7b9466EIj"
+      }
+    }, {
+      "key" : "cb544cb7b61b4f049ece5",
+      "id" : "pie2",
+      "type" : "pie",
+      "properties" : {
+        "title" : "Balance Share: New vs Used",
+        "config" : {
+          "xAxisColumn" : "collateral_condition",
+          "yAxisColumn" : [ {
+            "name" : "pct_of_total_balance",
+            "agg" : "Sum",
+            "color" : "#4c4ddc"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "pieConfig" : {
+            "angle" : "full",
+            "chartStyle" : "donut",
+            "innerRadius" : 0,
+            "outerRadius" : 100,
+            "centerX" : 50,
+            "centerY" : 50
+          }
+        },
+        "type" : "pie",
+        "tableId" : "a7b9466EIj"
+      }
+    }, {
+      "key" : "06f8479aa5c34bc0a4c18",
+      "id" : "DataPreview3",
+      "type" : "DataPreview",
+      "properties" : {
+        "columns" : [ {
+          "key" : "collateral_condition",
+          "column" : "collateral_condition",
+          "label" : "Condition",
+          "selected" : true
+        }, {
+          "key" : "loan_count",
+          "column" : "loan_count",
+          "label" : "Loan Count",
+          "selected" : true
+        }, {
+          "key" : "total_balance",
+          "column" : "total_balance",
+          "label" : "Total Balance",
+          "selected" : true
+        }, {
+          "key" : "avg_balance",
+          "column" : "avg_balance",
+          "label" : "Avg Balance",
+          "selected" : true
+        }, {
+          "key" : "avg_rate_pct",
+          "column" : "avg_rate_pct",
+          "label" : "Avg Rate (%)",
+          "selected" : true
+        }, {
+          "key" : "avg_fico",
+          "column" : "avg_fico",
+          "label" : "Avg FICO",
+          "selected" : true
+        }, {
+          "key" : "avg_ltv_pct",
+          "column" : "avg_ltv_pct",
+          "label" : "Avg LTV (%)",
+          "selected" : true
+        }, {
+          "key" : "avg_dti_pct",
+          "column" : "avg_dti_pct",
+          "label" : "Avg DTI (%)",
+          "selected" : true
+        }, {
+          "key" : "delinquency_rate_pct",
+          "column" : "delinquency_rate_pct",
+          "label" : "Delinquency (%)",
+          "selected" : true
+        }, {
+          "key" : "pct_of_total_balance",
+          "column" : "pct_of_total_balance",
+          "label" : "% of Balance",
+          "selected" : true
+        } ],
+        "title" : "Condition Profile Detail",
+        "tableId" : "a7b9466EIj"
+      }
+    } ]
+  },
+  "instances" : { }
+}

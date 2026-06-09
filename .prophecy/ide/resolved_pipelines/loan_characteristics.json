@@ -1,0 +1,259 @@
+{
+  "id" : "loan_characteristics",
+  "metainfo" : {
+    "label" : "loan_characteristics",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "isHarmonizedPipeline" : false
+  },
+  "processes" : {
+    "CXUMZbNi1r" : {
+      "id" : "CXUMZbNi1r",
+      "component" : "Visualize",
+      "metadata" : {
+        "label" : "term_profile_data",
+        "x" : 1020,
+        "y" : 420,
+        "phase" : 0
+      },
+      "properties" : { },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "8W2nPXLina",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "rp_rate_profile##NEgdndLk" : {
+      "id" : "rp_rate_profile##NEgdndLk",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "loan_characteristics__rp_rate_profile",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "loan_characteristics__rp_rate_profile"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "rp_rate_profile_ME7qp5Hs" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "rp_rate_profile_ME7qp5Hs", "rp_rate_profile##NEgdndLk", "rp_rate_agg##r4vXRonL", "en_enriched_dgDOcWYr", "rp_totals##PqdfSYaA" ],
+        "type" : "ephemeral",
+        "isTemporaryTable" : true
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "aUqnqXZe",
+          "slug" : "in_0"
+        } ],
+        "outputs" : [ {
+          "id" : "ME7qp5Hs",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "en_enriched##sSWJ6j8W" : {
+      "id" : "en_enriched##sSWJ6j8W",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "loan_characteristics__en_enriched",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "loan_characteristics__en_enriched"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "en_enriched_dgDOcWYr" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "en_enriched_dgDOcWYr", "en_enriched##sSWJ6j8W", "19hNLZlrt1" ],
+        "type" : "ephemeral",
+        "isTemporaryTable" : true
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "nxSvsNFX",
+          "slug" : "in_0"
+        } ],
+        "outputs" : [ {
+          "id" : "dgDOcWYr",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "a7b9466EIj" : {
+      "id" : "a7b9466EIj",
+      "component" : "Visualize",
+      "metadata" : {
+        "label" : "condition_profile_data",
+        "x" : 1020,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : { },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "PC2nsNEMa0",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "cp_condition_pro##a1KWQ04V" : {
+      "id" : "cp_condition_pro##a1KWQ04V",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "loan_characteristics__cp_condition_profile",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "loan_characteristics__cp_condition_profile"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "cp_condition_profile_W2XLusC9" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "cp_condition_profile_W2XLusC9", "cp_condition_pro##a1KWQ04V", "cp_condition_agg##Y8yLWiC5", "en_enriched_dgDOcWYr", "cp_totals##LhLQ7cLQ" ],
+        "type" : "ephemeral",
+        "isTemporaryTable" : true
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "LmWJQNnr",
+          "slug" : "in_0"
+        } ],
+        "outputs" : [ {
+          "id" : "W2XLusC9",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "19hNLZlrt1" : {
+      "id" : "19hNLZlrt1",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "lc_loan_tape",
+        "x" : 20,
+        "y" : 220,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "loan_tape",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "2qIFdJVjey",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "tp_term_profile##InXGSocp" : {
+      "id" : "tp_term_profile##InXGSocp",
+      "component" : "Model",
+      "metadata" : {
+        "label" : "loan_characteristics__tp_term_profile",
+        "phase" : 0
+      },
+      "properties" : {
+        "modelName" : "loan_characteristics__tp_term_profile"
+      },
+      "visualMetaInfo" : {
+        "lastNodeProcessIds" : [ "tp_term_profile_SoMNEh0k" ],
+        "skipIfZeroRows" : false,
+        "visualProcessIds" : [ "tp_term_profile_SoMNEh0k", "tp_term_profile##InXGSocp", "tp_term_agg##N1WlAQBP", "en_enriched_dgDOcWYr", "tp_totals##DNOqQPvR" ],
+        "type" : "ephemeral",
+        "isTemporaryTable" : true
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "BPxL5FfI",
+          "slug" : "in_0"
+        } ],
+        "outputs" : [ {
+          "id" : "SoMNEh0k",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "VUfskKx2iY" : {
+      "id" : "VUfskKx2iY",
+      "component" : "Visualize",
+      "metadata" : {
+        "label" : "rate_profile_data",
+        "x" : 1020,
+        "y" : 220,
+        "phase" : 0
+      },
+      "properties" : { },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "0KRTdoxffI",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ ],
+        "isCustomOutputSchema" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "1ROeFmrFaa_to_PC2nsNEMa0",
+    "source" : "cp_condition_pro##a1KWQ04V",
+    "sourcePort" : "W2XLusC9",
+    "target" : "a7b9466EIj",
+    "targetPort" : "PC2nsNEMa0"
+  }, {
+    "id" : "ZrRpjxgD7k_to_8W2nPXLina",
+    "source" : "tp_term_profile##InXGSocp",
+    "sourcePort" : "SoMNEh0k",
+    "target" : "CXUMZbNi1r",
+    "targetPort" : "8W2nPXLina"
+  }, {
+    "id" : "kM3F4fGKkt_to_0KRTdoxffI",
+    "source" : "rp_rate_profile##NEgdndLk",
+    "sourcePort" : "ME7qp5Hs",
+    "target" : "VUfskKx2iY",
+    "targetPort" : "0KRTdoxffI"
+  }, {
+    "id" : "2qIFdJVjey_to_N4O0i5PkBk##PNKf5Ozy",
+    "source" : "19hNLZlrt1",
+    "sourcePort" : "2qIFdJVjey",
+    "target" : "en_enriched##sSWJ6j8W",
+    "targetPort" : "nxSvsNFX"
+  }, {
+    "id" : "bw5pKklY9E_to_b3VLJuoDac##kWA7AAMY",
+    "source" : "en_enriched##sSWJ6j8W",
+    "sourcePort" : "dgDOcWYr",
+    "target" : "cp_condition_pro##a1KWQ04V",
+    "targetPort" : "LmWJQNnr"
+  }, {
+    "id" : "bw5pKklY9E_to_QxZ0V4fKoz##sLxuWxsi",
+    "source" : "en_enriched##sSWJ6j8W",
+    "sourcePort" : "dgDOcWYr",
+    "target" : "tp_term_profile##InXGSocp",
+    "targetPort" : "BPxL5FfI"
+  }, {
+    "id" : "bw5pKklY9E_to_WkWqu5qZqy##J26GQnfJ",
+    "source" : "en_enriched##sSWJ6j8W",
+    "sourcePort" : "dgDOcWYr",
+    "target" : "rp_rate_profile##NEgdndLk",
+    "targetPort" : "aUqnqXZe"
+  } ],
+  "component" : "Pipeline"
+}

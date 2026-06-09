@@ -1,0 +1,314 @@
+{
+  "id" : "loan_characteristics__rp_rate_profile",
+  "metainfo" : {
+    "label" : "loan_characteristics__rp_rate_profile",
+    "autoLayout" : true,
+    "staleState" : "none",
+    "sourceSuggestions" : {
+      "sources" : [ ]
+    },
+    "graphConfig" : {
+      "entityConfig" : {
+        "materialized" : "ephemeral",
+        "database" : "\"dev\"",
+        "schema" : "\"schema\"",
+        "type" : "ModelConfig"
+      }
+    },
+    "version" : 3
+  },
+  "processes" : {
+    "rp_rate_profile##NEgdndLk" : {
+      "id" : "rp_rate_profile##NEgdndLk",
+      "component" : "Join",
+      "metadata" : {
+        "label" : "rp_rate_profile",
+        "x" : 820,
+        "y" : 220,
+        "phase" : 0
+      },
+      "properties" : {
+        "conditions" : [ {
+          "alias" : "t",
+          "joinType" : "CROSS"
+        } ],
+        "allowSelection" : false,
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "a.rate_bucket"
+          },
+          "_row_id" : "19182651"
+        }, {
+          "expression" : {
+            "expression" : "a.loan_count"
+          },
+          "_row_id" : "2041538048"
+        }, {
+          "expression" : {
+            "expression" : "a.total_balance"
+          },
+          "_row_id" : "92128819"
+        }, {
+          "expression" : {
+            "expression" : "a.avg_balance"
+          },
+          "_row_id" : "1921894580"
+        }, {
+          "expression" : {
+            "expression" : "a.avg_fico"
+          },
+          "_row_id" : "134258824"
+        }, {
+          "expression" : {
+            "expression" : "a.avg_ltv_pct"
+          },
+          "_row_id" : "1217416902"
+        }, {
+          "expression" : {
+            "expression" : "a.avg_dti_pct"
+          },
+          "_row_id" : "1679716416"
+        }, {
+          "expression" : {
+            "expression" : "a.delinquency_rate_pct"
+          },
+          "_row_id" : "349818646"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(a.total_balance * 100.0 / NULLIF(t.grand_total_balance, 0), 2)"
+          },
+          "alias" : "pct_of_total_balance",
+          "_row_id" : "1031732124"
+        } ],
+        "activeTab" : "conditions",
+        "columnsSelector" : [ ],
+        "headAlias" : "a"
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "tubFlBD3",
+          "slug" : "a"
+        }, {
+          "id" : "bcrKiZcR",
+          "slug" : "t"
+        } ],
+        "outputs" : [ {
+          "id" : "ME7qp5Hs",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "rp_rate_profile_ME7qp5Hs" : {
+      "id" : "rp_rate_profile_ME7qp5Hs",
+      "component" : "TargetModel",
+      "metadata" : {
+        "label" : "rp_rate_profile"
+      },
+      "properties" : {
+        "customQueryDisabled" : true,
+        "customQuery" : false,
+        "incrementalEditorDisabled" : true,
+        "query" : "\nSELECT *\n\nFROM rp_rate_profile\n\n",
+        "isModel" : true,
+        "incrementalKey" : false,
+        "incremental" : {
+          "expression" : "true"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "input_port_1",
+          "slug" : "input_port_1"
+        } ],
+        "outputs" : [ {
+          "id" : "output_port_1",
+          "slug" : "output_port_1"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "rp_totals##PqdfSYaA" : {
+      "id" : "rp_totals##PqdfSYaA",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "rp_totals",
+        "x" : 620,
+        "y" : 240,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "SUM(total_balance)"
+          },
+          "alias" : "grand_total_balance",
+          "_row_id" : "1187962384"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "TZiFU08G",
+          "slug" : "rp_rate_agg"
+        } ],
+        "outputs" : [ {
+          "id" : "olOzzeFK",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "en_enriched_dgDOcWYr" : {
+      "id" : "en_enriched_dgDOcWYr",
+      "component" : "SQLStatement",
+      "metadata" : {
+        "label" : "en_enriched"
+      },
+      "properties" : {
+        "fileTabs" : [ {
+          "path" : "output_port_0",
+          "id" : "output_port_0",
+          "language" : "sql",
+          "content" : "\nSELECT *\n\nFROM {{ ref('loan_characteristics__en_enriched') }}\n\n"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "input_port_0",
+          "slug" : "input_port_0"
+        } ],
+        "outputs" : [ {
+          "id" : "output_port_0",
+          "slug" : "output_port_0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "rp_rate_agg##r4vXRonL" : {
+      "id" : "rp_rate_agg##r4vXRonL",
+      "component" : "Aggregate",
+      "metadata" : {
+        "label" : "rp_rate_agg",
+        "x" : 420,
+        "y" : 220,
+        "phase" : 0
+      },
+      "properties" : {
+        "aggregate" : [ {
+          "expression" : {
+            "expression" : "rate_bucket"
+          },
+          "_row_id" : "1967029650"
+        }, {
+          "expression" : {
+            "expression" : "COUNT(*)"
+          },
+          "alias" : "loan_count",
+          "_row_id" : "1476729528"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(SUM(current_balance), 2)"
+          },
+          "alias" : "total_balance",
+          "_row_id" : "1427819032"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(AVG(current_balance), 2)"
+          },
+          "alias" : "avg_balance",
+          "_row_id" : "1879123066"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(AVG(fico_score), 0)"
+          },
+          "alias" : "avg_fico",
+          "_row_id" : "855540274"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(AVG(ltv_ratio) * 100, 2)"
+          },
+          "alias" : "avg_ltv_pct",
+          "_row_id" : "2001085124"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(AVG(dti) * 100, 2)"
+          },
+          "alias" : "avg_dti_pct",
+          "_row_id" : "1797842492"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(SUM(CASE\n  WHEN days_dlq > 0\n    THEN 1\n  ELSE 0\nEND) * 100.0 / NULLIF(COUNT(*), 0), 2)"
+          },
+          "alias" : "delinquency_rate_pct",
+          "_row_id" : "1741211070"
+        } ],
+        "allowSelection" : true,
+        "condition" : {
+          "expression" : ""
+        },
+        "activeTab" : "aggregate",
+        "columnsSelector" : [ ],
+        "groupBy" : [ {
+          "expression" : {
+            "expression" : "rate_bucket"
+          },
+          "_row_id" : "808236179"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "aUqnqXZe",
+          "slug" : "rp_source"
+        } ],
+        "outputs" : [ {
+          "id" : "RdW1XNAf",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "conn_rp_rate_profile##NEgdndLk_ME7qp5Hs_rp_rate_profile_ME7qp5Hs",
+    "source" : "rp_rate_profile##NEgdndLk",
+    "sourcePort" : "ME7qp5Hs",
+    "target" : "rp_rate_profile_ME7qp5Hs",
+    "targetPort" : "input_port_1",
+    "isWireless" : false
+  }, {
+    "id" : "Lt2ubxpY",
+    "source" : "rp_rate_agg##r4vXRonL",
+    "sourcePort" : "RdW1XNAf",
+    "target" : "rp_rate_profile##NEgdndLk",
+    "targetPort" : "tubFlBD3",
+    "isWireless" : false
+  }, {
+    "id" : "rFQThBvT",
+    "source" : "rp_totals##PqdfSYaA",
+    "sourcePort" : "olOzzeFK",
+    "target" : "rp_rate_profile##NEgdndLk",
+    "targetPort" : "bcrKiZcR",
+    "isWireless" : false
+  }, {
+    "id" : "bw5pKklY9E_to_WkWqu5qZqy##J26GQnfJ",
+    "source" : "en_enriched_dgDOcWYr",
+    "sourcePort" : "output_port_0",
+    "target" : "rp_rate_agg##r4vXRonL",
+    "targetPort" : "aUqnqXZe",
+    "isWireless" : false
+  }, {
+    "id" : "r7WDvVI7",
+    "source" : "rp_rate_agg##r4vXRonL",
+    "sourcePort" : "RdW1XNAf",
+    "target" : "rp_totals##PqdfSYaA",
+    "targetPort" : "TZiFU08G",
+    "isWireless" : false
+  } ],
+  "component" : "Model"
+}

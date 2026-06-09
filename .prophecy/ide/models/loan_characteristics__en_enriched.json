@@ -1,0 +1,221 @@
+{
+  "id" : "loan_characteristics__en_enriched",
+  "metainfo" : {
+    "label" : "loan_characteristics__en_enriched",
+    "autoLayout" : true,
+    "staleState" : "none",
+    "sourceSuggestions" : {
+      "sources" : [ ]
+    },
+    "graphConfig" : {
+      "entityConfig" : {
+        "materialized" : "ephemeral",
+        "database" : "\"dev\"",
+        "schema" : "\"schema\"",
+        "type" : "ModelConfig"
+      }
+    },
+    "version" : 3
+  },
+  "processes" : {
+    "en_enriched_dgDOcWYr" : {
+      "id" : "en_enriched_dgDOcWYr",
+      "component" : "TargetModel",
+      "metadata" : {
+        "label" : "en_enriched"
+      },
+      "properties" : {
+        "customQueryDisabled" : true,
+        "customQuery" : false,
+        "incrementalEditorDisabled" : true,
+        "query" : "\nSELECT *\n\nFROM en_enriched\n\n",
+        "isModel" : true,
+        "incrementalKey" : false,
+        "incremental" : {
+          "expression" : "true"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "input_port_0",
+          "slug" : "input_port_0"
+        } ],
+        "outputs" : [ {
+          "id" : "output_port_0",
+          "slug" : "output_port_0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "en_enriched##sSWJ6j8W" : {
+      "id" : "en_enriched##sSWJ6j8W",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "en_enriched",
+        "x" : 220,
+        "y" : 220,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "TRY_CAST(orig_loan_interest_rate AS DOUBLE)"
+          },
+          "alias" : "orig_rate",
+          "_row_id" : "13162589"
+        }, {
+          "expression" : {
+            "expression" : "TRY_CAST(orig_loan_term AS INTEGER)"
+          },
+          "alias" : "orig_term",
+          "_row_id" : "560901316"
+        }, {
+          "expression" : {
+            "expression" : "TRY_CAST(orig_loan_amount AS DOUBLE)"
+          },
+          "alias" : "orig_amount",
+          "_row_id" : "906734866"
+        }, {
+          "expression" : {
+            "expression" : "TRY_CAST(curr_principal_balance AS DOUBLE)"
+          },
+          "alias" : "current_balance",
+          "_row_id" : "938878071"
+        }, {
+          "expression" : {
+            "expression" : "TRY_CAST(original_fico AS DOUBLE)"
+          },
+          "alias" : "fico_score",
+          "_row_id" : "1312970005"
+        }, {
+          "expression" : {
+            "expression" : "CAST(fico_band AS VARCHAR)"
+          },
+          "alias" : "credit_tier",
+          "_row_id" : "2077877336"
+        }, {
+          "expression" : {
+            "expression" : "TRY_CAST(orig_ltv AS DOUBLE)"
+          },
+          "alias" : "ltv_ratio",
+          "_row_id" : "843785285"
+        }, {
+          "expression" : {
+            "expression" : "TRY_CAST(dti_ratio AS DOUBLE)"
+          },
+          "alias" : "dti",
+          "_row_id" : "611361806"
+        }, {
+          "expression" : {
+            "expression" : "TRY_CAST(days_delinquent AS INTEGER)"
+          },
+          "alias" : "days_dlq",
+          "_row_id" : "1420336712"
+        }, {
+          "expression" : {
+            "expression" : "CAST(new_used_flag AS VARCHAR)"
+          },
+          "alias" : "collateral_condition",
+          "_row_id" : "1136072092"
+        }, {
+          "expression" : {
+            "expression" : "TRY_CAST(remaining_amortization_term AS INTEGER)"
+          },
+          "alias" : "remaining_term",
+          "_row_id" : "732518776"
+        }, {
+          "expression" : {
+            "expression" : "TRY_CAST(loan_age AS INTEGER)"
+          },
+          "alias" : "age_months",
+          "_row_id" : "1758653881"
+        }, {
+          "expression" : {
+            "expression" : "CAST(borrower_state AS VARCHAR)"
+          },
+          "alias" : "borrower_state",
+          "_row_id" : "1990166290"
+        }, {
+          "expression" : {
+            "expression" : "CASE\n  WHEN TRY_CAST(orig_loan_interest_rate AS DOUBLE) < 0.03\n    THEN '0-3%'\n  WHEN TRY_CAST(orig_loan_interest_rate AS DOUBLE) < 0.05\n    THEN '3-5%'\n  WHEN TRY_CAST(orig_loan_interest_rate AS DOUBLE) < 0.07\n    THEN '5-7%'\n  WHEN TRY_CAST(orig_loan_interest_rate AS DOUBLE) < 0.09\n    THEN '7-9%'\n  WHEN TRY_CAST(orig_loan_interest_rate AS DOUBLE) < 0.12\n    THEN '9-12%'\n  ELSE '12%+'\nEND"
+          },
+          "alias" : "rate_bucket",
+          "_row_id" : "1415435011"
+        }, {
+          "expression" : {
+            "expression" : "CASE\n  WHEN TRY_CAST(orig_loan_term AS INTEGER) <= 36\n    THEN '0-36 mo'\n  WHEN TRY_CAST(orig_loan_term AS INTEGER) <= 48\n    THEN '37-48 mo'\n  WHEN TRY_CAST(orig_loan_term AS INTEGER) <= 60\n    THEN '49-60 mo'\n  WHEN TRY_CAST(orig_loan_term AS INTEGER) <= 72\n    THEN '61-72 mo'\n  ELSE '73+ mo'\nEND"
+          },
+          "alias" : "term_bucket",
+          "_row_id" : "1882182855"
+        }, {
+          "expression" : {
+            "expression" : "CASE\n  WHEN TRY_CAST(orig_loan_amount AS DOUBLE) < 15000\n    THEN 'Under 15K'\n  WHEN TRY_CAST(orig_loan_amount AS DOUBLE) < 25000\n    THEN '15K-25K'\n  WHEN TRY_CAST(orig_loan_amount AS DOUBLE) < 35000\n    THEN '25K-35K'\n  WHEN TRY_CAST(orig_loan_amount AS DOUBLE) < 50000\n    THEN '35K-50K'\n  ELSE '50K+'\nEND"
+          },
+          "alias" : "balance_bucket",
+          "_row_id" : "1559054886"
+        }, {
+          "expression" : {
+            "expression" : "CASE\n  WHEN TRY_CAST(orig_ltv AS DOUBLE) <= 0.8\n    THEN '0-80%'\n  WHEN TRY_CAST(orig_ltv AS DOUBLE) <= 1.0\n    THEN '80-100%'\n  WHEN TRY_CAST(orig_ltv AS DOUBLE) <= 1.2\n    THEN '100-120%'\n  ELSE '120%+'\nEND"
+          },
+          "alias" : "ltv_bucket",
+          "_row_id" : "587491039"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "nxSvsNFX",
+          "slug" : "en_loan_tape"
+        } ],
+        "outputs" : [ {
+          "id" : "dgDOcWYr",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "19hNLZlrt1" : {
+      "id" : "19hNLZlrt1",
+      "component" : "Source",
+      "metadata" : {
+        "label" : "lc_loan_tape",
+        "x" : 20,
+        "y" : 220,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "loan_tape",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "2qIFdJVjey",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "conn_en_enriched##sSWJ6j8W_dgDOcWYr_en_enriched_dgDOcWYr",
+    "source" : "en_enriched##sSWJ6j8W",
+    "sourcePort" : "dgDOcWYr",
+    "target" : "en_enriched_dgDOcWYr",
+    "targetPort" : "input_port_0",
+    "isWireless" : false
+  }, {
+    "id" : "2qIFdJVjey_to_N4O0i5PkBk##PNKf5Ozy",
+    "source" : "19hNLZlrt1",
+    "sourcePort" : "2qIFdJVjey",
+    "target" : "en_enriched##sSWJ6j8W",
+    "targetPort" : "nxSvsNFX",
+    "isWireless" : false
+  } ],
+  "component" : "Model"
+}

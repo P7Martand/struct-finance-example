@@ -1,0 +1,214 @@
+name: testproj5
+description: ''
+version: 0.0.1
+author: pal.shubhraneel@prophecy.io
+language: sql
+buildSystem: ''
+buildSystemDetails: null
+pipelines: {}
+datasets: {}
+templates: {}
+jobs: {}
+gemContainer:
+  languageVersion: ''
+  gemLibsVersion: ''
+  gems: {}
+  dependencies: null
+functions:
+  author: null
+  createdAt: '2026-05-13 11:53:02'
+  udfs: {}
+  udafs: {}
+  expressions: {}
+  airflowFunctions: {}
+  businessRules: {}
+subgraphs: {}
+sqlModels: {}
+sqlSnapshots: {}
+sqlTests: {}
+sqlMacros:
+  .prophecy/metadata/sqlmacros/generate_schema_name:
+    name: generate_schema_name
+    macroType: expression
+    description: null
+    author: pal.shubhraneel@prophecy.io
+    files:
+    - macros/generate_schema_name.sql
+    - .prophecy/ide/macros/generate_schema_name.json
+    createdAt: '2026-05-13 11:53:07'
+  .prophecy/metadata/sqlmacros/prophecy_tmp_source:
+    name: prophecy_tmp_source
+    macroType: expression
+    description: null
+    author: pal.shubhraneel@prophecy.io
+    files:
+    - macros/prophecy_tmp_source.sql
+    - .prophecy/ide/macros/prophecy_tmp_source.json
+    createdAt: '2026-05-13 12:05:56'
+sqlSeeds:
+  .prophecy/metadata/sqlseeds/loan_tape:
+    name: loan_tape
+    schema:
+      entityType: ''
+      providerType: ProphecyManaged
+      fields:
+      - name: seller_loan_id
+        dataType:
+          type: Integer
+      - name: fico_band
+        dataType:
+          type: String
+      - name: original_fico
+        dataType:
+          type: Integer
+      - name: current_fico
+        dataType:
+          type: String
+      - name: orig_loan_amount
+        dataType:
+          type: Decimal
+      - name: curr_principal_balance
+        dataType:
+          type: Decimal
+      - name: curr_loan_balance
+        dataType:
+          type: Decimal
+      - name: orig_loan_interest_rate
+        dataType:
+          type: Decimal
+      - name: curr_interest_rate
+        dataType:
+          type: Decimal
+      - name: orig_loan_term
+        dataType:
+          type: Integer
+      - name: remaining_amortization_term
+        dataType:
+          type: Integer
+      - name: loan_age
+        dataType:
+          type: Integer
+      - name: orig_ltv
+        dataType:
+          type: Decimal
+      - name: curr_ltv
+        dataType:
+          type: Decimal
+      - name: dti_ratio
+        dataType:
+          type: String
+      - name: pti_ratio
+        dataType:
+          type: Decimal
+      - name: days_delinquent
+        dataType:
+          type: Integer
+      - name: curr_servicer_delinquency_status
+        dataType:
+          type: String
+      - name: new_used_flag
+        dataType:
+          type: String
+      - name: borrower_state
+        dataType:
+          type: String
+      - name: rate_type
+        dataType:
+          type: String
+      - name: scheduled_payment_amount
+        dataType:
+          type: Decimal
+      - name: chargeoff_flag
+        dataType:
+          type: String
+      - name: gross_chargeoff_amount
+        dataType:
+          type: String
+      - name: net_loss_amount
+        dataType:
+          type: String
+      - name: recovery_amount
+        dataType:
+          type: Decimal
+      - name: prepayment_amount
+        dataType:
+          type: String
+      - name: modification_flag
+        dataType:
+          type: Integer
+      - name: repo_flag
+        dataType:
+          type: Boolean
+    description: null
+    author: pal.shubhraneel@prophecy.io
+    files:
+    - seeds/loan_tape.csv
+    createdAt: '2026-05-13 12:05:56'
+sqlSources: {}
+sqlUnreferencedSources: {}
+sqlPipeline:
+  name: sqlPipeline
+  description: null
+  author: pal.shubhraneel@prophecy.io
+  createdAt: '2026-05-13 11:53:02'
+dependencies: []
+projectDependencies:
+  '64560':
+    projectUID: 64560
+    projectName: prophecy_basics
+    repositoryPath: gitUri=https://github.com/prophecy-io/prophecy-basics&subPath=
+    version: 1.0.12
+    isDefault: true
+    author: null
+    createdAt: '2026-05-13 11:53:00'
+flags:
+  shouldAddDefaultDependenciesIfAbsent: true
+pipelineConfigurations: {}
+projectConfigurations: {}
+sqlOrchestratorPipelines:
+  .prophecy/metadata/sqlorchestratorpipeline/credit_stratification:
+    name: credit_stratification
+    schema: null
+    description: null
+    author: pal.shubhraneel@prophecy.io
+    files:
+    - models/credit_stratification/schema.yml
+    - models/credit_stratification/credit_stratification__cs_fico_summary.sql
+    - .prophecy/ide/pipelines/credit_stratification.json
+    - pipelines/credit_stratification.py
+    createdAt: '2026-05-13 12:05:56'
+  .prophecy/metadata/sqlorchestratorpipeline/loan_characteristics:
+    name: loan_characteristics
+    schema: null
+    description: null
+    author: pal.shubhraneel@prophecy.io
+    files:
+    - models/loan_characteristics/loan_characteristics__cp_condition_profile.sql
+    - models/loan_characteristics/loan_characteristics__en_enriched.sql
+    - models/loan_characteristics/loan_characteristics__tp_term_profile.sql
+    - models/loan_characteristics/loan_characteristics__rp_rate_profile.sql
+    - models/loan_characteristics/schema.yml
+    - .prophecy/ide/pipelines/loan_characteristics.json
+    - pipelines/loan_characteristics.py
+    createdAt: '2026-05-13 12:08:04'
+sqlBusinessApps:
+  .prophecy/metadata/sqlbusinessapp/credit_stratification_dashboard:
+    name: credit_stratification_dashboard
+    schema: null
+    description: Credit stratification dashboard showing FICO band distribution, risk
+      metrics, and portfolio concentration for ABS loan tape analysis.
+    author: pal.shubhraneel@prophecy.io
+    files:
+    - apps/credit_stratification_dashboard.json
+    createdAt: '2026-05-13 12:16:55'
+    sqlOrchestrationPipelineName: credit_stratification
+  .prophecy/metadata/sqlbusinessapp/loan_characteristics_dashboard:
+    name: loan_characteristics_dashboard
+    schema: null
+    description: Loan characteristics dashboard showing rate, term, and collateral
+      condition profiles with balance distribution and risk metrics.
+    author: pal.shubhraneel@prophecy.io
+    files:
+    - apps/loan_characteristics_dashboard.json
+    createdAt: '2026-05-13 12:16:55'
+    sqlOrchestrationPipelineName: loan_characteristics

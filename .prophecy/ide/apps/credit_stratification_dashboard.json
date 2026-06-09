@@ -1,0 +1,289 @@
+{
+  "id" : "credit_stratification_dashboard",
+  "metainfo" : {
+    "description" : "Credit stratification dashboard showing FICO band distribution, risk metrics, and portfolio concentration for ABS loan tape analysis.",
+    "pipelineId" : "credit_stratification",
+    "parameterSet" : "default"
+  },
+  "definition" : {
+    "template" : [ {
+      "key" : "47f269ba1dc741b9a0ce0",
+      "id" : "Text1",
+      "type" : "Text",
+      "properties" : {
+        "content" : "# Credit Stratification Dashboard\n\nPortfolio breakdown by FICO credit band. Covers balance concentration, weighted-average coupon, delinquency rates, and key risk metrics across Super Prime, Prime, Near Prime, and Subprime segments."
+      }
+    }, {
+      "key" : "07998f0270fe419d85a05",
+      "id" : "bar1",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Loan Count by FICO Band",
+        "config" : {
+          "xAxisColumn" : "fico_band",
+          "yAxisColumn" : [ {
+            "name" : "loan_count",
+            "agg" : "Sum",
+            "color" : "#4c4ddc"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "nMtvsjQtvH"
+      }
+    }, {
+      "key" : "74ec84677968421cbd3c2",
+      "id" : "bar2",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Total Balance by FICO Band ($)",
+        "config" : {
+          "xAxisColumn" : "fico_band",
+          "yAxisColumn" : [ {
+            "name" : "total_balance",
+            "agg" : "Sum",
+            "color" : "#088ab2"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "nMtvsjQtvH"
+      }
+    }, {
+      "key" : "c7f57e57fd8e4ab186a9f",
+      "id" : "bar3",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Balance Concentration by FICO Band (%)",
+        "config" : {
+          "xAxisColumn" : "fico_band",
+          "yAxisColumn" : [ {
+            "name" : "pct_of_total_balance",
+            "agg" : "Sum",
+            "color" : "#6366f1"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "nMtvsjQtvH"
+      }
+    }, {
+      "key" : "60f9884f0e284699a3dbe",
+      "id" : "pie1",
+      "type" : "pie",
+      "properties" : {
+        "title" : "Portfolio Share by FICO Band",
+        "config" : {
+          "xAxisColumn" : "fico_band",
+          "yAxisColumn" : [ {
+            "name" : "pct_of_total_count",
+            "agg" : "Sum",
+            "color" : "#4c4ddc"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "pieConfig" : {
+            "angle" : "full",
+            "chartStyle" : "donut",
+            "innerRadius" : 0,
+            "outerRadius" : 100,
+            "centerX" : 50,
+            "centerY" : 50
+          }
+        },
+        "type" : "pie",
+        "tableId" : "nMtvsjQtvH"
+      }
+    }, {
+      "key" : "e5a8dc12982b44aeb761a",
+      "id" : "bar4",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Weighted Average Coupon by FICO Band (%)",
+        "config" : {
+          "xAxisColumn" : "fico_band",
+          "yAxisColumn" : [ {
+            "name" : "weighted_avg_coupon_pct",
+            "agg" : "Sum",
+            "color" : "#f59e0b"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "nMtvsjQtvH"
+      }
+    }, {
+      "key" : "c12e7bf941934880b8f95",
+      "id" : "bar5",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Average FICO Score by Band",
+        "config" : {
+          "xAxisColumn" : "fico_band",
+          "yAxisColumn" : [ {
+            "name" : "avg_fico",
+            "agg" : "Sum",
+            "color" : "#10b981"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "nMtvsjQtvH"
+      }
+    }, {
+      "key" : "ca6ba7710acf4df29b406",
+      "id" : "bar6",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Delinquency Rates by FICO Band (%)",
+        "config" : {
+          "xAxisColumn" : "fico_band",
+          "yAxisColumn" : [ {
+            "name" : "delinquency_rate_pct",
+            "agg" : "Sum",
+            "color" : "#ef4444"
+          }, {
+            "name" : "serious_delinq_rate_pct",
+            "agg" : "Sum",
+            "color" : "#7c3aed"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "nMtvsjQtvH"
+      }
+    }, {
+      "key" : "b7041b8b7b4345fd85234",
+      "id" : "bar7",
+      "type" : "bar",
+      "properties" : {
+        "title" : "Average LTV and DTI by FICO Band (%)",
+        "config" : {
+          "xAxisColumn" : "fico_band",
+          "yAxisColumn" : [ {
+            "name" : "avg_ltv_pct",
+            "agg" : "Sum",
+            "color" : "#0891b2"
+          }, {
+            "name" : "avg_dti_pct",
+            "agg" : "Sum",
+            "color" : "#d946ef"
+          } ],
+          "showLegend" : true,
+          "showTooltip" : true,
+          "barAndLineConfig" : {
+            "showGrid" : true
+          },
+          "yAxisConfig" : { }
+        },
+        "type" : "bar",
+        "tableId" : "nMtvsjQtvH"
+      }
+    }, {
+      "key" : "6bf68f5b2ccd401884900",
+      "id" : "DataPreview1",
+      "type" : "DataPreview",
+      "properties" : {
+        "columns" : [ {
+          "key" : "fico_band",
+          "column" : "fico_band",
+          "label" : "FICO Band",
+          "selected" : true
+        }, {
+          "key" : "loan_count",
+          "column" : "loan_count",
+          "label" : "Loan Count",
+          "selected" : true
+        }, {
+          "key" : "total_balance",
+          "column" : "total_balance",
+          "label" : "Total Balance",
+          "selected" : true
+        }, {
+          "key" : "avg_balance",
+          "column" : "avg_balance",
+          "label" : "Avg Balance",
+          "selected" : true
+        }, {
+          "key" : "weighted_avg_coupon_pct",
+          "column" : "weighted_avg_coupon_pct",
+          "label" : "WAC (%)",
+          "selected" : true
+        }, {
+          "key" : "weighted_avg_maturity_months",
+          "column" : "weighted_avg_maturity_months",
+          "label" : "WAM (mo)",
+          "selected" : true
+        }, {
+          "key" : "avg_fico",
+          "column" : "avg_fico",
+          "label" : "Avg FICO",
+          "selected" : true
+        }, {
+          "key" : "avg_dti_pct",
+          "column" : "avg_dti_pct",
+          "label" : "Avg DTI (%)",
+          "selected" : true
+        }, {
+          "key" : "avg_ltv_pct",
+          "column" : "avg_ltv_pct",
+          "label" : "Avg LTV (%)",
+          "selected" : true
+        }, {
+          "key" : "delinquency_rate_pct",
+          "column" : "delinquency_rate_pct",
+          "label" : "Delinquency (%)",
+          "selected" : true
+        }, {
+          "key" : "serious_delinq_rate_pct",
+          "column" : "serious_delinq_rate_pct",
+          "label" : "60+ DPD (%)",
+          "selected" : true
+        }, {
+          "key" : "pct_of_total_balance",
+          "column" : "pct_of_total_balance",
+          "label" : "% of Balance",
+          "selected" : true
+        }, {
+          "key" : "pct_of_total_count",
+          "column" : "pct_of_total_count",
+          "label" : "% of Count",
+          "selected" : true
+        } ],
+        "title" : "FICO Band Detail Table",
+        "tableId" : "nMtvsjQtvH"
+      }
+    } ]
+  },
+  "instances" : { }
+}

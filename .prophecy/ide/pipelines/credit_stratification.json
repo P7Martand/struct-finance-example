@@ -1,0 +1,379 @@
+{
+  "id" : "credit_stratification",
+  "metainfo" : {
+    "label" : "credit_stratification",
+    "autoLayout" : false,
+    "version" : 1,
+    "configuration" : {
+      "schema" : {
+        "type" : "record",
+        "fields" : [ ]
+      }
+    },
+    "isTranspiledPipeline" : false,
+    "processesVsModelFiles" : {
+      "cs_pool_totals##OHdbSjyD" : "models/credit_stratification/credit_stratification__cs_fico_summary.sql",
+      "cs_fico_summary##islWp4up" : "models/credit_stratification/credit_stratification__cs_fico_summary.sql",
+      "cs_valid_loans##SwPGZKZ0" : "models/credit_stratification/credit_stratification__cs_fico_summary.sql",
+      "9zrJKrzZLQ" : "models/credit_stratification/credit_stratification__cs_fico_summary.sql",
+      "cs_fico_agg##Y28jPR1T" : "models/credit_stratification/credit_stratification__cs_fico_summary.sql",
+      "cs_fico_summary_TzyLXLL8" : "models/credit_stratification/credit_stratification__cs_fico_summary.sql"
+    },
+    "isHarmonizedPipeline" : false
+  },
+  "processes" : {
+    "cs_pool_totals##OHdbSjyD" : {
+      "id" : "cs_pool_totals##OHdbSjyD",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "cs_pool_totals",
+        "x" : 620,
+        "y" : 40,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "SUM(total_balance)"
+          },
+          "alias" : "grand_total_balance",
+          "_row_id" : "1995039156"
+        }, {
+          "expression" : {
+            "expression" : "SUM(loan_count)"
+          },
+          "alias" : "grand_total_count",
+          "_row_id" : "2120001381"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "HtDCiJy9",
+          "slug" : "cs_fico_agg"
+        } ],
+        "outputs" : [ {
+          "id" : "NR4CLun0",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "cs_fico_summary##islWp4up" : {
+      "id" : "cs_fico_summary##islWp4up",
+      "component" : "Join",
+      "metadata" : {
+        "label" : "cs_fico_summary",
+        "x" : 820,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "conditions" : [ {
+          "alias" : "t",
+          "joinType" : "CROSS"
+        } ],
+        "allowSelection" : false,
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "a.fico_band"
+          },
+          "_row_id" : "37487634"
+        }, {
+          "expression" : {
+            "expression" : "a.loan_count"
+          },
+          "_row_id" : "1478144426"
+        }, {
+          "expression" : {
+            "expression" : "a.total_balance"
+          },
+          "_row_id" : "1218162214"
+        }, {
+          "expression" : {
+            "expression" : "a.avg_balance"
+          },
+          "_row_id" : "876385533"
+        }, {
+          "expression" : {
+            "expression" : "a.weighted_avg_coupon_pct"
+          },
+          "_row_id" : "550484972"
+        }, {
+          "expression" : {
+            "expression" : "a.weighted_avg_maturity_months"
+          },
+          "_row_id" : "1953532580"
+        }, {
+          "expression" : {
+            "expression" : "a.avg_fico"
+          },
+          "_row_id" : "1353494267"
+        }, {
+          "expression" : {
+            "expression" : "a.avg_dti_pct"
+          },
+          "_row_id" : "736009609"
+        }, {
+          "expression" : {
+            "expression" : "a.avg_ltv_pct"
+          },
+          "_row_id" : "896790451"
+        }, {
+          "expression" : {
+            "expression" : "a.delinquency_rate_pct"
+          },
+          "_row_id" : "1437813137"
+        }, {
+          "expression" : {
+            "expression" : "a.serious_delinq_rate_pct"
+          },
+          "_row_id" : "1235304825"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(a.total_balance * 100.0 / NULLIF(t.grand_total_balance, 0), 2)"
+          },
+          "alias" : "pct_of_total_balance",
+          "_row_id" : "1878912019"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(CAST(a.loan_count AS DOUBLE) * 100.0 / NULLIF(t.grand_total_count, 0), 2)"
+          },
+          "alias" : "pct_of_total_count",
+          "_row_id" : "163119968"
+        } ],
+        "activeTab" : "conditions",
+        "columnsSelector" : [ ],
+        "headAlias" : "a"
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "H1W7c9Mx",
+          "slug" : "a"
+        }, {
+          "id" : "Ko5BQn4I",
+          "slug" : "t"
+        } ],
+        "outputs" : [ {
+          "id" : "TzyLXLL8",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "cs_valid_loans##SwPGZKZ0" : {
+      "id" : "cs_valid_loans##SwPGZKZ0",
+      "component" : "Filter",
+      "metadata" : {
+        "label" : "cs_valid_loans",
+        "x" : 220,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "condition" : {
+          "expression" : "fico_band IS NOT NULL AND CAST(fico_band AS VARCHAR) != 'null'"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "F7rL7Nf4",
+          "slug" : "cs_loan_tape"
+        } ],
+        "outputs" : [ {
+          "id" : "h5W652pL",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "9zrJKrzZLQ" : {
+      "id" : "9zrJKrzZLQ",
+      "component" : "Dataset",
+      "metadata" : {
+        "label" : "loan_tape_seed",
+        "x" : 20,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "table" : {
+          "name" : "loan_tape",
+          "sourceType" : "Seed"
+        }
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "szZJHlrBCo",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "cs_fico_agg##Y28jPR1T" : {
+      "id" : "cs_fico_agg##Y28jPR1T",
+      "component" : "Aggregate",
+      "metadata" : {
+        "label" : "cs_fico_agg",
+        "x" : 420,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : {
+        "aggregate" : [ {
+          "expression" : {
+            "expression" : "CAST(fico_band AS VARCHAR)"
+          },
+          "alias" : "fico_band",
+          "_row_id" : "851110048"
+        }, {
+          "expression" : {
+            "expression" : "COUNT(*)"
+          },
+          "alias" : "loan_count",
+          "_row_id" : "2038133586"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(SUM(TRY_CAST(curr_principal_balance AS DOUBLE)), 2)"
+          },
+          "alias" : "total_balance",
+          "_row_id" : "62538946"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(AVG(TRY_CAST(curr_principal_balance AS DOUBLE)), 2)"
+          },
+          "alias" : "avg_balance",
+          "_row_id" : "248506940"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(\n  SUM(TRY_CAST(orig_loan_interest_rate AS DOUBLE) * TRY_CAST(curr_principal_balance AS DOUBLE))\n  / NULLIF(SUM(TRY_CAST(curr_principal_balance AS DOUBLE)), 0)\n  * 100, \n  2)"
+          },
+          "alias" : "weighted_avg_coupon_pct",
+          "_row_id" : "842604010"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(\n  SUM(TRY_CAST(remaining_amortization_term AS DOUBLE) * TRY_CAST(curr_principal_balance AS DOUBLE))\n  / NULLIF(SUM(TRY_CAST(curr_principal_balance AS DOUBLE)), 0), \n  1)"
+          },
+          "alias" : "weighted_avg_maturity_months",
+          "_row_id" : "138542492"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(AVG(TRY_CAST(original_fico AS DOUBLE)), 0)"
+          },
+          "alias" : "avg_fico",
+          "_row_id" : "1530704915"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(AVG(TRY_CAST(dti_ratio AS DOUBLE)) * 100, 2)"
+          },
+          "alias" : "avg_dti_pct",
+          "_row_id" : "367142339"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(AVG(TRY_CAST(orig_ltv AS DOUBLE)) * 100, 2)"
+          },
+          "alias" : "avg_ltv_pct",
+          "_row_id" : "1527681725"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(\n  SUM(CASE\n    WHEN TRY_CAST(days_delinquent AS INTEGER) > 0\n      THEN 1\n    ELSE 0\n  END)\n  * 100.0\n  / NULLIF(COUNT(*), 0), \n  2)"
+          },
+          "alias" : "delinquency_rate_pct",
+          "_row_id" : "576731866"
+        }, {
+          "expression" : {
+            "expression" : "ROUND(\n  SUM(CASE\n    WHEN TRY_CAST(days_delinquent AS INTEGER) >= 60\n      THEN 1\n    ELSE 0\n  END)\n  * 100.0\n  / NULLIF(COUNT(*), 0), \n  2)"
+          },
+          "alias" : "serious_delinq_rate_pct",
+          "_row_id" : "1054950901"
+        } ],
+        "allowSelection" : true,
+        "condition" : {
+          "expression" : ""
+        },
+        "activeTab" : "aggregate",
+        "columnsSelector" : [ ],
+        "groupBy" : [ {
+          "expression" : {
+            "expression" : "CAST(fico_band AS VARCHAR)"
+          },
+          "_row_id" : "1238636211"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "UhVhiahu",
+          "slug" : "cs_valid_loans"
+        } ],
+        "outputs" : [ {
+          "id" : "vnh2t9vy",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false
+      }
+    },
+    "nMtvsjQtvH" : {
+      "id" : "nMtvsjQtvH",
+      "component" : "Visualize",
+      "metadata" : {
+        "label" : "fico_band_metrics",
+        "x" : 1020,
+        "y" : 20,
+        "phase" : 0
+      },
+      "properties" : { },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "QHcjRcBBxZ",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ ],
+        "isCustomOutputSchema" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "sWV1nduQ",
+    "source" : "cs_valid_loans##SwPGZKZ0",
+    "sourcePort" : "h5W652pL",
+    "target" : "cs_fico_agg##Y28jPR1T",
+    "targetPort" : "UhVhiahu",
+    "isWireless" : false
+  }, {
+    "id" : "KUrvBxwr",
+    "source" : "cs_fico_agg##Y28jPR1T",
+    "sourcePort" : "vnh2t9vy",
+    "target" : "cs_pool_totals##OHdbSjyD",
+    "targetPort" : "HtDCiJy9",
+    "isWireless" : false
+  }, {
+    "id" : "ZLEcCdVV",
+    "source" : "cs_fico_agg##Y28jPR1T",
+    "sourcePort" : "vnh2t9vy",
+    "target" : "cs_fico_summary##islWp4up",
+    "targetPort" : "H1W7c9Mx",
+    "isWireless" : false
+  }, {
+    "id" : "PHw4qAJB",
+    "source" : "cs_pool_totals##OHdbSjyD",
+    "sourcePort" : "NR4CLun0",
+    "target" : "cs_fico_summary##islWp4up",
+    "targetPort" : "Ko5BQn4I",
+    "isWireless" : false
+  }, {
+    "id" : "szZJHlrBCo_to_JzNBSuMaNQ##MIymQAA8",
+    "source" : "9zrJKrzZLQ",
+    "sourcePort" : "szZJHlrBCo",
+    "target" : "cs_valid_loans##SwPGZKZ0",
+    "targetPort" : "F7rL7Nf4"
+  }, {
+    "id" : "bvPYDvUJbi_to_QHcjRcBBxZ",
+    "source" : "cs_fico_summary##islWp4up",
+    "sourcePort" : "TzyLXLL8",
+    "target" : "nMtvsjQtvH",
+    "targetPort" : "QHcjRcBBxZ"
+  } ],
+  "component" : "Pipeline"
+}

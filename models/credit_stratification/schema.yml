@@ -1,0 +1,6 @@
+---
+version: 2
+models:
+- name: "credit_stratification__cs_fico_summary"
+  tags:
+  - "prophecy_temp"
